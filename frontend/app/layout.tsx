@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import DemoBanner from '@/components/DemoBanner';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/followups">ติดตามผลการเสนอขาย</Link>
           </nav>
         </header>
+        <DemoBanner />
         <main className="container">{children}</main>
         <footer className="footer">ข้อมูลทั้งหมดเป็นข้อมูลตัวอย่าง (Mock) สำหรับทดลองใช้งาน</footer>
       </body>

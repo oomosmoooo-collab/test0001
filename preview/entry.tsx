@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import Home from '../frontend/app/page';
 import FollowupsPage from '../frontend/app/followups/page';
 import Link from './next-link';
-import { resetPreviewData } from './mock-api';
+import { resetMockData } from '../frontend/lib/mock-db';
 
 function App() {
   const [hash, setHash] = useState(location.hash);
@@ -32,7 +32,7 @@ function App() {
         <button
           className="btn secondary small"
           onClick={() => {
-            resetPreviewData();
+            resetMockData();
             setKey((k) => k + 1);
           }}
         >

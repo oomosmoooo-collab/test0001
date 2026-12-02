@@ -11,8 +11,8 @@ const fe = resolve(here, '../frontend');
 const alias = {
   name: 'alias',
   setup(b) {
-    b.onResolve({ filter: /^@\/lib\/api$/ }, () => ({ path: resolve(here, 'mock-api.ts') }));
     b.onResolve({ filter: /^@\/components\// }, (a) => ({ path: resolve(fe, a.path.slice(2) + '.tsx') }));
+    b.onResolve({ filter: /^@\/lib\// }, (a) => ({ path: resolve(fe, a.path.slice(2) + '.ts') }));
     b.onResolve({ filter: /^next\/link$/ }, () => ({ path: resolve(here, 'next-link.tsx') }));
   },
 };
@@ -29,6 +29,7 @@ const out = await build({
   define: {
     'process.env.NODE_ENV': '"production"',
     'process.env.NEXT_PUBLIC_API_URL': '"mock"',
+    'process.env.NEXT_PUBLIC_API_MODE': '"mock"',
   },
   plugins: [alias],
 });
@@ -46,7 +47,6 @@ const html = `<!DOCTYPE html>
 <style>
 :root{color-scheme:light}
 ${css}
-.preview-bar{background:var(--yellow-soft);border-bottom:1px solid #f2df9a;padding:8px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
 .card table{display:table}
 @media (max-width:760px){.card{overflow-x:auto}.topbar{padding:10px 16px}}
 </style>

@@ -173,3 +173,15 @@ tfoot td { font-weight: 700; border-bottom: none; }
 .error { background: var(--red-soft); color: var(--red); padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; }
 .success { background: var(--green-soft); color: #1f6b3c; padding: 14px; border-radius: 10px; }
 .empty { padding: 24px; text-align: center; color: var(--muted); }
+
+.preview-bar {
+  background: var(--yellow-soft);
+  border-bottom: 1px solid #f2df9a;
+  padding: 8px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}

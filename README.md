@@ -12,6 +12,18 @@
 เปิดไฟล์ `preview/preview.html` ด้วยเบราว์เซอร์ได้เลย เป็นหน้าจอเดียวกันทั้ง 5 ขั้นตอน แต่จำลอง backend และฐานข้อมูลไว้ในหน้าเว็บ (ข้อมูลที่บันทึกเก็บในเบราว์เซอร์นั้นเท่านั้น)
 ถ้าแก้หน้าจอแล้วอยากสร้างไฟล์ทดลองใหม่ ใช้ `npm run build:preview`
 
+## Deploy ขึ้น Vercel (โหมดเดโม)
+
+Vercel รันได้เฉพาะหน้าเว็บ Next.js ส่วน NestJS + SQLite รันบน Vercel ไม่ได้ (ไฟล์ฐานข้อมูลจะหายทุกครั้ง)
+ดังนั้นเมื่อ build บน Vercel หน้าเว็บจะเข้า **โหมดเดโม** อัตโนมัติ: ใช้ข้อมูลตัวอย่างชุดเดียวกัน และบันทึกออเดอร์ไว้ในเบราว์เซอร์ของผู้ใช้แต่ละคน
+
+1. เข้า https://vercel.com/new แล้วเลือก Import repo นี้จาก GitHub
+2. ช่อง **Root Directory** กด Edit แล้วเลือก `frontend`
+3. Framework จะขึ้นเป็น Next.js เอง กด **Deploy** ได้เลย ไม่ต้องตั้ง Environment Variable
+
+ถ้าภายหลังมี backend จริงที่ deploy ไว้ที่อื่น (เช่น Render, Railway) ให้ตั้งใน Vercel
+`NEXT_PUBLIC_API_MODE=api` และ `NEXT_PUBLIC_API_URL=https://<ที่อยู่ backend>/api` แล้ว Redeploy
+
 ## สิ่งที่ต้องมี
 
 - Node.js เวอร์ชัน 20 ขึ้นไป (แนะนำ 22 LTS) — ดาวน์โหลดที่ https://nodejs.org

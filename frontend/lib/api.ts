@@ -1,4 +1,8 @@
+import { mockApi } from './mock-db';
+
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001/api';
+/** 'mock' = โหมดเดโม ข้อมูลอยู่ในเบราว์เซอร์ ไม่ต้องมี backend (ค่าเริ่มต้นเมื่อ deploy บน Vercel) */
+export const API_MODE: 'api' | 'mock' = process.env.NEXT_PUBLIC_API_MODE === 'mock' ? 'mock' : 'api';
 
 export interface Store {
   id: number;
@@ -139,7 +143,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return data as T;
 }
 
-export const api = {
+const httpApi = {
   stores: (q = '', province = '') =>
     request<Store[]>(`/stores?${new URLSearchParams({ ...(q && { q }), ...(province && { province }) })}`),
   provinces: () => request<string[]>('/stores/provinces'),
@@ -151,6 +155,8 @@ export const api = {
   createOrder: (body: CreateOrderBody) =>
     request<Order & { followups: Followup[] }>('/orders', { method: 'POST', body: JSON.stringify(body) }),
 };
+
+export const api: typeof httpApi = API_MODE === 'mock' ? mockApi : httpApi;
 
 export const REASONS: { key: string; label: string }[] = [
   { key: 'price', label: 'ราคา' },
